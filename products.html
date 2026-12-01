@@ -36,20 +36,13 @@
       </section>
     </div>
   </main>
-  <div id="cart-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="cart-modal-title" onclick="if (event.target === this) toggleCartModal()">
-    <div class="modal-content">
-      <div class="modal-header"><h2 id="cart-modal-title">Your Order</h2><button class="close-modal" type="button" aria-label="Close cart" onclick="toggleCartModal()">&times;</button></div>
-      <div id="cart-items-container" class="modal-body"></div>
-      <div class="modal-footer"><strong>Total: <span id="cart-total-price">KSh 0</span></strong><button class="btn-success" type="button" onclick="checkoutViaWhatsApp()">Checkout via WhatsApp</button></div>
-    </div>
-  </div>
   <div id="product-modal" class="product-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="if (event.target === this) closeProductModal()">
     <div class="product-modal-card">
       <div class="product-modal-image"><img id="modal-img" alt=""></div>
       <div class="product-modal-details">
         <button class="close-modal" type="button" aria-label="Close product details" onclick="closeProductModal()">&times;</button>
-        <div><p id="modal-category" class="product-cat"></p><h2 id="modal-title"></h2><p id="modal-description"></p><p id="modal-price" class="product-price"></p><label for="modal-qty">Quantity</label><div class="modal-quantity"><button type="button" aria-label="Decrease quantity" onclick="adjustModalQty(-1)">-</button><input id="modal-qty" type="number" min="1" value="1" oninput="updateModalTotal()"><button type="button" aria-label="Increase quantity" onclick="adjustModalQty(1)">+</button></div><label for="modal-user-notes">Notes or delivery details</label><textarea id="modal-user-notes" rows="3"></textarea><p id="modal-total-preview"></p></div>
-        <div class="modal-actions"><button class="btn btn-primary" type="button" onclick="confirmAddToCart()">Add to Cart</button><button class="btn-success" type="button" onclick="directModalWhatsApp()">Ask on WhatsApp</button></div>
+        <div><p id="modal-category" class="product-cat"></p><h2 id="modal-title"></h2><p id="modal-description"></p></div>
+        <div class="modal-actions"><button class="inquire-button" type="button" onclick="inquireAboutActiveProduct()">Inquire Now</button></div>
       </div>
     </div>
   </div>

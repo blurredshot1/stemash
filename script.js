@@ -493,40 +493,18 @@ const products = [
 ];
 
 // --- 2. GLOBAL STATE ---
-function loadSavedCart() {
-  try {
-    const savedItems = JSON.parse(localStorage.getItem("stemash-order") || "[]");
-    if (!Array.isArray(savedItems)) return [];
-    return savedItems.reduce((items, savedItem) => {
-      const product = products.find(item => item.id === Number(savedItem.id));
-      const quantity = Number(savedItem.qty);
-      if (product && Number.isSafeInteger(quantity) && quantity > 0) {
-        items.push({ ...product, qty: quantity });
-      }
-      return items;
-    }, []);
-  } catch (error) {
-    console.warn("Unable to restore the saved order from this browser.", error);
-    return [];
-  }
-}
-
-function saveCart() {
-  try {
-    localStorage.setItem("stemash-order", JSON.stringify(cart.map(item => ({ id: item.id, qty: item.qty }))));
-  } catch (error) {
-    console.warn("Unable to save the current order in this browser.", error);
-  }
-}
-
-let cart = loadSavedCart();
 let activeModalProduct = null;
 let currentCatalogItems = products;
 let currentCatalogPage = 1;
 const productsPerPage = 12;
 
-function formatPrice(amount) {
-  return `KSh ${amount.toLocaleString()}`;
+function getProductInquiryUrl(productName) {
+  const message = `Hello Stemash Woodworks & Hardware, I would like to inquire about the price and availability of the ${productName}.`;
+  return `https://wa.me/254725555655?text=${encodeURIComponent(message)}`;
+}
+
+function openProductInquiry(productName) {
+  window.open(getProductInquiryUrl(productName), "_blank", "noopener,noreferrer");
 }
 
 // --- 3. INITIALIZATION & CATALOG RENDER ---
@@ -574,17 +552,13 @@ function renderCatalog(items, page = 1) {
     description.className = "product-desc";
     description.textContent = product.description;
 
-    const price = document.createElement("div");
-    price.className = "product-price";
-    price.textContent = formatPrice(product.price);
+    const inquireButton = document.createElement("button");
+    inquireButton.className = "inquire-button";
+    inquireButton.type = "button";
+    inquireButton.textContent = "Inquire Now";
+    inquireButton.addEventListener("click", () => openProductInquiry(product.name));
 
-    const addButton = document.createElement("button");
-    addButton.className = "btn btn-primary";
-    addButton.type = "button";
-    addButton.innerHTML = '<i class="fa-solid fa-plus" aria-hidden="true"></i> Add to Cart';
-    addButton.addEventListener("click", () => addToCart(product.id));
-
-    details.append(title, description, price, addButton);
+    details.append(title, description, inquireButton);
     card.append(image, details);
     grid.appendChild(card);
   });
@@ -744,7 +718,6 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     renderCatalog(products);
   }
-  updateCartUI();
 });
 
 // --- 4. CATALOG FILTERING & LIVE SEARCH ---
@@ -828,7 +801,7 @@ function renderSearchSuggestions(query, matches) {
       name.textContent = product.name;
       const details = document.createElement("span");
       details.className = "catalog-search-result-details";
-      details.textContent = `${product.category} Â· ${formatPrice(product.price)}`;
+      details.textContent = product.category;
       option.append(name, details);
       option.addEventListener("click", () => {
         results.hidden = true;
@@ -841,124 +814,6 @@ function renderSearchSuggestions(query, matches) {
 
   results.hidden = false;
   input.setAttribute("aria-expanded", "true");
-}
-
-// --- 5. SHOPPING CART LOGIC ---
-function addToCart(productId, quantity = 1) {
-  const product = products.find(item => item.id === Number(productId));
-  if (!product || !Number.isSafeInteger(quantity) || quantity < 1) return;
-
-  const item = cart.find(entry => entry.id === product.id);
-  if (item) {
-    item.qty += quantity;
-  } else {
-    cart.push({ ...product, qty: quantity });
-  }
-  saveCart();
-  updateCartUI();
-}
-
-function updateCartUI() {
-  const count = document.getElementById("cart-count");
-  const container = document.getElementById("cart-items-container");
-  const totalElement = document.getElementById("cart-total-price");
-  if (!count || !container || !totalElement) return;
-
-  count.textContent = cart.reduce((sum, item) => sum + item.qty, 0);
-  container.replaceChildren();
-  if (cart.length === 0) {
-    const empty = document.createElement("p");
-    empty.textContent = "Your cart is empty.";
-    container.appendChild(empty);
-  }
-
-  let total = 0;
-  cart.forEach((item, index) => {
-    const subtotal = item.price * item.qty;
-    total += subtotal;
-
-    const row = document.createElement("div");
-    row.className = "cart-item";
-    const description = document.createElement("div");
-    const name = document.createElement("strong");
-    name.textContent = item.name;
-    const quantity = document.createElement("small");
-    quantity.textContent = `${formatPrice(item.price)} x ${item.qty}`;
-    description.append(name, document.createElement("br"), quantity);
-
-    const controls = document.createElement("div");
-    const decrease = document.createElement("button");
-    decrease.type = "button";
-    decrease.textContent = "-";
-    decrease.setAttribute("aria-label", `Remove one ${item.name}`);
-    decrease.addEventListener("click", () => changeCartQty(index, -1));
-    const qty = document.createElement("span");
-    qty.textContent = ` ${item.qty} `;
-    const increase = document.createElement("button");
-    increase.type = "button";
-    increase.textContent = "+";
-    increase.setAttribute("aria-label", `Add one ${item.name}`);
-    increase.addEventListener("click", () => changeCartQty(index, 1));
-    controls.append(decrease, qty, increase);
-
-    const itemTotal = document.createElement("strong");
-    itemTotal.textContent = formatPrice(subtotal);
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.textContent = "Remove";
-    remove.addEventListener("click", () => removeCartItem(index));
-
-    const itemActions = document.createElement("div");
-    itemActions.append(itemTotal, remove);
-    row.append(description, controls, itemActions);
-    container.appendChild(row);
-  });
-
-  totalElement.textContent = formatPrice(total);
-}
-
-function changeCartQty(index, change) {
-  const item = cart[index];
-  if (!item || !Number.isInteger(change)) return;
-  item.qty += change;
-  if (item.qty <= 0) cart.splice(index, 1);
-  saveCart();
-  updateCartUI();
-}
-
-function removeCartItem(index) {
-  if (!cart[index]) return;
-  cart.splice(index, 1);
-  saveCart();
-  updateCartUI();
-}
-
-function toggleCartModal() {
-  const modal = document.getElementById("cart-modal");
-  if (!modal) return;
-  const isOpen = modal.style.display === "flex";
-  modal.style.display = isOpen ? "none" : "flex";
-  if (!isOpen) updateCartUI();
-}
-
-function checkoutViaWhatsApp() {
-  if (cart.length === 0) {
-    alert("Please add items to your cart before checking out.");
-    return;
-  }
-
-  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-  const lines = cart.map(item => `- ${item.name} (x${item.qty}): ${formatPrice(item.price * item.qty)}`);
-  const message = [
-    "Hello Stemash Woodworks, I would like to place an order:",
-    "",
-    ...lines,
-    "",
-    `Total Amount: ${formatPrice(total)}`,
-    "",
-    "Please let me know about delivery or pickup at Eastern Bypass."
-  ].join("\n");
-  window.open(`https://wa.me/254725555655?text=${encodeURIComponent(message)}`, "_blank", "noopener");
 }
 
 // --- 6. CUSTOM WOODWORK AND SITE VISIT DRAWERS ---
@@ -1176,39 +1031,20 @@ function appendChatProductResults(matches) {
 
     const name = document.createElement("strong");
     name.textContent = product.name;
-    const price = document.createElement("span");
-    price.className = "chat-product-price";
-    price.textContent = formatPrice(product.price);
     const availability = document.createElement("span");
     availability.className = "chat-product-availability";
     availability.textContent = "Availability: Please confirm current stock with our workshop.";
 
     const actions = document.createElement("div");
     actions.className = "chat-product-actions";
-    const addButton = document.createElement("button");
-    addButton.type = "button";
-    addButton.textContent = "Add to Cart";
-    addButton.addEventListener("click", () => {
-      addToCart(product.id);
-      appendChatMessage(`${product.name} has been added to your order.`, "bot");
-    });
+    const inquireButton = document.createElement("button");
+    inquireButton.type = "button";
+    inquireButton.className = "inquire-button";
+    inquireButton.textContent = "Inquire Now";
+    inquireButton.addEventListener("click", () => openProductInquiry(product.name));
 
-    const message = [
-      "Hello Stemash Woodworks, I am interested in this product:",
-      `Product: ${product.name}`,
-      `Price: ${formatPrice(product.price)}`,
-      "Please confirm current stock and advise on delivery.",
-      chatbotState.userName ? `Name: ${chatbotState.userName}` : "",
-      chatbotState.userPhone ? `Phone / WhatsApp: ${chatbotState.userPhone}` : ""
-    ].filter(Boolean).join("\n");
-    const whatsappLink = document.createElement("a");
-    whatsappLink.href = `https://wa.me/254725555655?text=${encodeURIComponent(message)}`;
-    whatsappLink.target = "_blank";
-    whatsappLink.rel = "noopener";
-    whatsappLink.textContent = "Confirm on WhatsApp";
-
-    actions.append(addButton, whatsappLink);
-    card.append(name, price, availability, actions);
+    actions.append(inquireButton);
+    card.append(name, availability, actions);
     response.appendChild(card);
   });
 
@@ -1361,14 +1197,6 @@ function openProductModal(productId) {
   document.getElementById("modal-title").innerText = activeModalProduct.name;
   document.getElementById("modal-category").innerText = activeModalProduct.category;
   document.getElementById("modal-description").innerText = activeModalProduct.description;
-  document.getElementById("modal-price").innerText = `KSh ${activeModalProduct.price.toLocaleString()}`;
-  document.getElementById("modal-qty").value = 1;
-  
-  // Clear any previous notes when opening a new modal
-  const noteInput = document.getElementById("modal-user-notes");
-  if (noteInput) noteInput.value = "";
-
-  updateModalTotal();
 
   const modal = document.getElementById("product-modal");
   modal.style.display = "flex";
@@ -1378,48 +1206,9 @@ function closeProductModal() {
   document.getElementById("product-modal").style.display = "none";
 }
 
-function adjustModalQty(delta) {
-  const qtyInput = document.getElementById("modal-qty");
-  let currentVal = parseInt(qtyInput.value) || 1;
-  currentVal += delta;
-  if (currentVal < 1) currentVal = 1;
-  qtyInput.value = currentVal;
-  updateModalTotal();
-}
-
-function updateModalTotal() {
+function inquireAboutActiveProduct() {
   if (!activeModalProduct) return;
-  const qty = parseInt(document.getElementById("modal-qty").value) || 1;
-  const total = activeModalProduct.price * qty;
-  document.getElementById("modal-total-preview").innerText = `Total: KSh ${total.toLocaleString()}`;
-}
-
-// Add the selected product to the cart.
-function confirmAddToCart() {
-  if (!activeModalProduct) return;
-  const qty = parseInt(document.getElementById("modal-qty").value) || 1;
-  const userNotes = document.getElementById("modal-user-notes") ? document.getElementById("modal-user-notes").value.trim() : "";
-  
-  addToCart(activeModalProduct.id, qty);
-  closeProductModal();
-  toggleCartModal();
-}
-
-// Send the selected product details by WhatsApp.
-function directModalWhatsApp() {
-  if (!activeModalProduct) return;
-  const qty = parseInt(document.getElementById("modal-qty").value) || 1;
-  const userNotes = document.getElementById("modal-user-notes") ? document.getElementById("modal-user-notes").value.trim() : "";
-  
-  let msg = `Hello Stemash Woodworks!\n\nI am interested in:\n- *${activeModalProduct.name}*\n- Category: ${activeModalProduct.category}\n- Quantity: ${qty}\n- Total Price: KSh ${(activeModalProduct.price * qty).toLocaleString()}`;
-  
-  if (userNotes) {
-    msg += `\n- *Notes / Delivery:* ${userNotes}`;
-  }
-  
-  msg += `\n\nCould you please advise on availability and fitting/delivery details?`;
-
-  window.open(`https://wa.me/254725555655?text=${encodeURIComponent(msg)}`, '_blank');
+  openProductInquiry(activeModalProduct.name);
 }
 // --- 10. HERO SLIDESHOW AUTOMATION ---
 // The hero gallery animation is defined by the scrollSlider keyframes in stylee.css.

@@ -103,10 +103,6 @@ const productLinks = [
 const dropdownItems = productLinks.map(([label, category]) =>
   `<a href="products.html?cat=${category}">${label}</a>`
 ).join("");
-const cartControl = document.body.dataset.page === "products"
-  ? `<button class="header-cart" type="button" aria-label="Open cart" onclick="toggleCartModal()"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.3" fill="currentColor"/><circle cx="18" cy="20" r="1.3" fill="currentColor"/></svg><span>Cart</span><span id="cart-count">0</span></button>`
-  : "";
-
 const header = `
   <header class="site-header">
     <div class="site-header-inner">
@@ -128,7 +124,6 @@ const header = `
         <a href="contact.html">Contact</a>
       </nav>
       <a class="header-contact" href="tel:+254725555655">+254 725 555 655 <span aria-hidden="true">↗</span></a>
-      ${cartControl}
     </div>
     <nav id="mobile-nav-panel" class="mobile-nav-panel" aria-label="Mobile navigation" hidden>
       <a href="index.html">Home</a>

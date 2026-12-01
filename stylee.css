@@ -189,35 +189,6 @@ body {
   font-size: 0.9rem;
 }
 
-/* Header Cart Icon Badge */
-.cart-icon-wrapper {
-  background: rgba(255,255,255,0.08);
-  padding: 8px 15px;
-  border-radius: 20px;
-  position: relative;
-  cursor: pointer;
-  font-size: 0.95rem;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid rgba(255,255,255,0.15);
-  color: var(--accent-gold);
-  transition: background 0.2s;
-}
-
-.cart-icon-wrapper:hover {
-  background: rgba(255,255,255,0.15);
-}
-
-#cart-count {
-  background: var(--rust-orange);
-  color: #ffffff;
-  border-radius: 50%;
-  padding: 1px 6px;
-  font-size: 0.75rem;
-  font-weight: bold;
-}
-
 /* --- Hero Section & Infinite Marquee Slider --- */
 .hero {
   background-color: var(--primary-brown);
@@ -579,12 +550,6 @@ body {
   padding-top: 10px;
 }
 
-.product-price {
-  font-size: 1.25rem;
-  font-weight: bold;
-  color: var(--rust-orange);
-}
-
 /* --- Custom Woodwork Form Section --- */
 .custom-config-section {
   background: #23120B;
@@ -793,29 +758,6 @@ body {
   font-size: 1.4rem;
   cursor: pointer;
   color: var(--accent-gold);
-}
-
-.modal-body {
-  padding: 20px;
-  max-height: 300px;
-  overflow-y: auto;
-}
-
-.cart-item {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 12px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--gray-border);
-}
-
-.modal-footer {
-  padding: 20px 25px;
-  background: #F9F6F0;
-  border-top: 1px solid var(--gray-border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
 }
 
 .btn-success {
@@ -1071,11 +1013,6 @@ body {
   background: #fff;
 }
 
-.chat-product-price {
-  color: var(--rust-orange);
-  font-weight: 800;
-}
-
 .chat-product-availability {
   color: #66564d;
   font-size: 0.78rem;
@@ -1106,6 +1043,59 @@ body {
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
+}
+
+.inquire-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border: 1px solid #C59B6C;
+  border-radius: 9px;
+  background: #2C1810;
+  color: #F5EBE0;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.inquire-button:hover {
+  border-color: #D4B595;
+  background: #45291D;
+  box-shadow: 0 5px 14px rgba(44, 24, 16, 0.16);
+}
+
+.inquire-button:active {
+  transform: translateY(1px);
+  background: #1C100B;
+}
+
+.inquire-button:focus-visible {
+  outline: 2px solid #C59B6C;
+  outline-offset: 3px;
+}
+
+.chat-product-actions .inquire-button {
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid #C59B6C;
+  background: #2C1810;
+  color: #F5EBE0;
+  font-size: 0.78rem;
+}
+
+.chat-product-actions .inquire-button:hover {
+  border-color: #D4B595;
+  background: #45291D;
+  filter: none;
+}
+
+.chat-product-actions .inquire-button:active {
+  background: #1C100B;
 }
 
 .chat-product-actions a,
@@ -1517,37 +1507,6 @@ footer a {
   align-self: flex-end;
   border: 0;
   background: transparent;
-}
-
-.modal-quantity {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 8px 0 16px;
-}
-
-.modal-quantity button,
-.modal-quantity input {
-  min-width: 40px;
-  min-height: 38px;
-  border: 1px solid var(--gray-border);
-  border-radius: 6px;
-  background: #fff;
-  text-align: center;
-}
-
-.modal-quantity input {
-  width: 64px;
-}
-
-#modal-user-notes {
-  display: block;
-  width: 100%;
-  margin: 6px 0 10px;
-  padding: 10px;
-  border: 1px solid var(--gray-border);
-  border-radius: 6px;
-  font: inherit;
 }
 
 .modal-actions {
@@ -3004,16 +2963,8 @@ body, button, input, select, textarea {
   line-height: 1.55;
 }
 
-.product-price {
-  margin: 8px 0 14px;
-  color: #6a4e37;
-  font-size: 1rem;
-}
-
-.product-details .btn {
-  border-radius: 3px;
-  background: #22221f;
-  box-shadow: none;
+.product-details .inquire-button {
+  align-self: flex-start;
   font-size: 0.78rem;
 }
 
@@ -3881,11 +3832,7 @@ body, button, input, select, textarea {
     font-size: 0.7rem;
   }
 
-  .product-price {
-    font-size: 0.89rem;
-  }
-
-  .product-details .btn {
+  .product-details .inquire-button {
     justify-content: center;
     padding: 10px 7px;
     font-size: 0.68rem;
@@ -5464,63 +5411,6 @@ body, button, input, select, textarea {
 .products-menu-trigger:hover,
 .products-menu-trigger[aria-expanded="true"] {
   color: #C59B6C;
-}
-
-.header-cart {
-  display: inline-flex;
-  min-height: 38px;
-  align-items: center;
-  gap: 8px;
-  padding: 0 10px;
-  border: 1px solid #C59B6C;
-  border-radius: 4px;
-  background: #C59B6C;
-  color: #1C1917;
-  font: inherit;
-  font-size: 0.75rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 160ms ease, border-color 160ms ease;
-}
-
-.header-cart > svg {
-  width: 18px;
-  height: 18px;
-}
-
-.header-cart #cart-count {
-  display: grid;
-  min-width: 21px;
-  height: 21px;
-  place-items: center;
-  padding: 0 5px;
-  border-radius: 50%;
-  background: #1C1917;
-  color: #F5EBE0;
-  font-size: 0.7rem;
-  line-height: 1;
-}
-
-.header-cart:hover,
-.header-cart:focus-visible {
-  border-color: #D4B595;
-  background: #D4B595;
-}
-
-.header-cart:focus-visible {
-  outline: 2px solid #F5EBE0;
-  outline-offset: 3px;
-}
-
-@media (max-width: 380px) {
-  .header-cart {
-    gap: 5px;
-    padding: 0 7px;
-  }
-
-  .header-cart > span:not(#cart-count) {
-    display: none;
-  }
 }
 
 .chat-widget-toggle {
