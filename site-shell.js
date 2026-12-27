@@ -7,8 +7,7 @@ const inquiryDrawers = `
       <p class="inquiry-drawer-eyebrow">MADE FOR YOUR PROJECT</p>
       <h2 id="custom-drawer-title">Request Custom Woodwork</h2>
       <p class="inquiry-drawer-intro">Share your requirements and our workshop can help you plan the details.</p>
-      <form class="inquiry-form" action="https://formspree.io/f/xdeevjle" method="POST">
-        <input type="hidden" name="_subject" value="Custom woodwork request">
+      <form class="inquiry-form">
         <div class="config-form-grid">
           <div class="form-group"><label for="custom-name">Your name</label><input id="custom-name" name="name" autocomplete="name" required></div>
           <div class="form-group"><label for="custom-phone">Phone number</label><input id="custom-phone" name="phone" type="tel" autocomplete="tel" required></div>
@@ -31,6 +30,7 @@ const inquiryDrawers = `
           <div class="form-group inquiry-form-full"><label for="custom-notes">Notes for the workshop</label><textarea id="custom-notes" name="notes" rows="4" placeholder="Describe your design, fittings, or special instructions"></textarea></div>
         </div>
         <button class="btn btn-primary inquiry-submit" type="submit">Send request</button>
+        <p class="inquiry-form-guidance">WhatsApp will open. Press send to deliver your message.</p>
         <p class="inquiry-form-status" role="status" aria-live="polite"></p>
       </form>
     </section>
@@ -41,8 +41,7 @@ const inquiryDrawers = `
       <p class="inquiry-drawer-eyebrow">LET'S MEASURE IT RIGHT</p>
       <h2 id="visit-drawer-title">Book a Site Visit</h2>
       <p class="inquiry-drawer-intro">Tell us where and when you would like our team to visit.</p>
-      <form class="inquiry-form" action="https://formspree.io/f/xdeevjle" method="POST">
-        <input type="hidden" name="_subject" value="Site visit booking request">
+      <form class="inquiry-form">
         <div class="config-form-grid">
           <div class="form-group"><label for="visit-name">Your name</label><input id="visit-name" name="name" autocomplete="name" required></div>
           <div class="form-group"><label for="visit-phone">Phone number</label><input id="visit-phone" name="phone" type="tel" autocomplete="tel" required></div>
@@ -53,6 +52,7 @@ const inquiryDrawers = `
           <div class="form-group inquiry-form-full"><label for="visit-notes">Project notes</label><textarea id="visit-notes" name="notes" rows="3" placeholder="What would you like us to measure?"></textarea></div>
         </div>
         <button class="btn btn-primary inquiry-submit" type="submit">Send booking request</button>
+        <p class="inquiry-form-guidance">WhatsApp will open. Press send to deliver your message.</p>
         <p class="inquiry-form-status" role="status" aria-live="polite"></p>
       </form>
     </section>
@@ -67,13 +67,12 @@ const chatWidget = `
     </div>
     <div id="chat-messages-container" class="chat-messages" aria-live="polite"></div>
     <button class="chat-callback-trigger" type="button" aria-controls="chat-callback-form" aria-expanded="false" onclick="showChatCallbackForm()">Request a call back <span aria-hidden="true">↗</span></button>
-    <form id="chat-callback-form" class="inquiry-form chat-callback-form" action="https://formspree.io/f/xdeevjle" method="POST" hidden>
+    <form id="chat-callback-form" class="inquiry-form chat-callback-form" hidden>
       <div class="chat-callback-heading">
         <button class="chat-callback-back" type="button" onclick="hideChatCallbackForm()">&larr; Back to chat</button>
         <strong>Request a call back</strong>
         <span>Leave a good time for our workshop team to reach you.</span>
       </div>
-      <input type="hidden" name="_subject" value="Customer callback request">
       <div class="form-group"><label for="callback-name">Your name</label><input id="callback-name" name="name" autocomplete="name" required></div>
       <div class="form-group"><label for="callback-phone">Phone / WhatsApp</label><input id="callback-phone" name="phone" type="tel" autocomplete="tel" required></div>
       <div class="chat-callback-time-fields">
@@ -81,6 +80,7 @@ const chatWidget = `
         <div class="form-group"><label for="callback-time">Preferred time</label><input id="callback-time" name="preferred_time" type="time" required></div>
       </div>
       <button class="btn btn-primary inquiry-submit" type="submit">Send callback request</button>
+      <p class="inquiry-form-guidance">WhatsApp will open. Press send to deliver your message.</p>
       <p class="inquiry-form-status" role="status" aria-live="polite"></p>
     </form>
     <div class="chat-input-area">

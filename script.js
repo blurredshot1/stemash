@@ -849,34 +849,21 @@ function closeInquiryDrawer() {
   inquiryDrawerTrigger = null;
 }
 
-async function handleInquiryFormSubmit(event) {
+function handleInquiryFormSubmit(event) {
   event.preventDefault();
   const form = event.currentTarget;
   const status = form.querySelector(".inquiry-form-status");
-  const submitButton = form.querySelector('button[type="submit"]');
-  if (!status || !submitButton) return;
+  if (!form.reportValidity()) return;
 
-  submitButton.disabled = true;
-  status.textContent = "Sending your details...";
-  try {
-    const response = await fetch(form.action, {
-      method: "POST",
-      body: new FormData(form),
-      headers: { Accept: "application/json" }
-    });
-
-    if (!response.ok) {
-      status.textContent = "We couldn't send your details. Please try again or contact us by phone.";
-      return;
-    }
-
-    form.reset();
-    status.textContent = "Thank you. Your details have been sent, and our team will be in touch.";
-  } catch {
-    status.textContent = "A connection issue prevented sending. Please check your internet and try again.";
-  } finally {
-    submitButton.disabled = false;
-  }
+  const fields = [...form.querySelectorAll("input[name], select[name], textarea[name]")];
+  const message = fields.map(field => {
+    const label = field.labels?.[0]?.textContent.trim() || field.name;
+    const value = field.value.trim() || "Not provided";
+    return `${label}: ${value}`;
+  }).join("\n");
+  const whatsappUrl = `https://wa.me/254725555655?text=${encodeURIComponent(message)}`;
+  if (status) status.textContent = "Opening WhatsApp with your message. Press send there to deliver it.";
+  window.location.assign(whatsappUrl);
 }
 
 // --- 7. LIVE CUSTOMER CARE & LEAD COLLECTOR ---
